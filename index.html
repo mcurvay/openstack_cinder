@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenStack Cinder: The Block Storage Service</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>OpenStack Cinder: The Block Storage Service</h1>
+        <p>Presentation for Cloud Technology Course</p>
+        <p>Prepared by: Mehmet Çağatay URVAYLIOĞLU | 2025</p>
+    </header>
+
+    <div class="container">
+
+        <div class="slide" id="introduction">
+            <h2>1. Introduction: What is OpenStack Cinder?</h2>
+            <p>Cinder is the OpenStack project providing **persistent, durable block storage** for Compute instances (Nova VMs).</p>
+            <ul>
+                <li><strong>Definition:</strong> OpenStack's "Block Storage as a Service" (BaaS).</li>
+                <li><strong>Function:</strong> Manages the creation, attachment, and detachment of storage volumes.</li>
+                <li><strong>Analogy:</strong> It provides the virtual equivalent of a dedicated, attached hard drive (HDD/SSD) to a server.</li>
+                <li><strong>Abstraction Layer:</strong> Hides the complexity of backend storage hardware from the end-user and Nova.</li>
+            </ul>
+        </div>
+
+        <div class="slide" id="role">
+            <h2>2. Cinder's Role in the Cloud Ecosystem</h2>
+            <ul>
+                <li><strong>Persistence:</strong> Ensures data volume survives the termination or failure of the associated VM instance.</li>
+                <li><strong>Decoupling:</strong> Separates compute (Nova) and storage (Cinder) lifecycles, allowing independent scaling.</li>
+                <li><strong>On-Demand Provisioning:</strong> Users request storage via a self-service API, enabling rapid resource allocation.</li>
+                <li><strong>Quality of Service (QoS):</strong> Facilitates defining and enforcing different storage performance tiers (e.g., SSD vs. archival).</li>
+            </ul>
+        </div>
+
+        <div class="slide" id="architecture">
+            <h2>3. Cinder Architecture and Components</h2>
+            <p>Cinder employs a component-based architecture for scalability and fault tolerance.</p>
+            <ul class="component-list">
+                <li><strong>Cinder-API:</strong> The public-facing entry point. Handles REST API requests and queues them.</li>
+                <li><strong>Cinder-Scheduler:</strong> Determines the optimal <code>cinder-volume</code> host for a volume request based on capacity, filters, and weighting.</li>
+                <li><strong>Cinder-Volume:</strong> The core worker service. Executes the actual storage operations by interfacing with the chosen backend driver.</li>
+                <li><strong>Message Queue:</strong> (e.g., RabbitMQ) Provides asynchronous communication between all Cinder components.</li>
+            </ul>
+        </div>
+
+        <div class="slide" id="driver">
+            <h2>4. The Cinder-Volume Driver Mechanism</h2>
+            <p>The Cinder driver is key to its versatility, enabling seamless integration with diverse hardware.</p>
+            <ul>
+                <li><strong>Driver Abstraction:</strong> Translates generic Cinder API calls into vendor-specific commands.</li>
+                <li><strong>Software-Defined Storage (SDS):</strong> Cinder acts as the control plane for SDS, managing pools of capacity.</li>
+                <li><strong>Common Backends:</strong> LVM (Reference), Ceph RBD, NetApp, DellEMC, HPE, etc.</li>
+                <li><strong>Connectivity:</strong> Volumes are typically attached to VMs using standard protocols like iSCSI or Fibre Channel (FC).</li>
+            </ul>
+        </div>
+
+        <div class="slide" id="operations">
+            <h2>5. Core Cinder Operations</h2>
+            <ol>
+                <li><strong>Volume Creation:</strong> Creating a volume from scratch, a Glance image, or an existing snapshot.</li>
+                <li><strong>Attachment & Detachment:</strong> Making a volume accessible to a running Nova instance via hypervisor control.</li>
+                <li><strong>Snapshots:</strong> Creating a **point-in-time, read-only copy** of a volume for disaster recovery or cloning.</li>
+                <li><strong>Cloning:</strong> Creating a new volume that is an exact, independent copy of an existing volume.</li>
+            </ol>
+        </div>
+
+        <div class="slide" id="advanced">
+            <h2>6. Advanced Features: Volume Types and QoS</h2>
+            <p>These features enable service providers to manage and monetize different storage tiers.</p>
+            <ul>
+                <li><strong>Volume Types:</strong> User-facing classification of storage (e.g., "Premium-SSD", "Standard-HDD").</li>
+                <li><strong>Extra Specs:</strong> Hidden attributes attached to Volume Types (e.g., <code>min_iops: 5000</code>, <code>replication_policy: active-passive</code>).</li>
+                <li><strong>Quality of Service (QoS):</strong> Enforcing IOPS or bandwidth limits either in the storage array or at the hypervisor level (via Nova integration).</li>
+                <li><strong>Volume Migration:</strong> Moving a volume between different Cinder backends with minimal downtime.</li>
+            </ul>
+        </div>
+
+        <div class="slide" id="integration">
+            <h2>7. Integration with OpenStack Services</h2>
+            <ul>
+                <li><strong>Nova (Compute):</strong> The primary consumer, utilizing Cinder volumes as boot devices and data disks.</li>
+                <li><strong>Glance (Image Service):</strong> Cinder can be used as the persistent store for Glance images, and volumes can be booted directly from them.</li>
+                <li><strong>Keystone (Identity):</strong> Provides necessary authentication and authorization for all API calls.</li>
+                <li><strong>Swift (Object Storage) & Cinder-Backup:</strong> Used by the optional Cinder-Backup service to store long-term, low-cost volume backups.</li>
+            </ul>
+        </div>
+
+        <div class="slide" id="conclusion">
+            <h2>8. Conclusion & Future Outlook</h2>
+            <p>Cinder is the non-negotiable component for any robust OpenStack deployment requiring persistent data storage.</p>
+            <ul>
+                <li><strong>Summary:</strong> It provides a unified, self-service layer for managing heterogeneous block storage.</li>
+                <li><strong>Future Trends:</strong> Deeper integration with Kubernetes via the **CSI (Container Storage Interface) driver** to support stateful containers.</li>
+                <li><strong>Key Challenge:</strong> Maintaining driver compatibility and ensuring high-performance, multi-site replication.</li>
+            </ul>
+        </div>
+
+        <div class="slide" id="qna">
+            <h2>9. Q&A</h2>
+            <p style="text-align: center; font-size: 1.5em; margin-top: 50px; color: #0078d4;">Thank you for your attention. I am ready to take your questions.</p>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>OpenStack Cinder: The Block Storage Service | Cloud Technology - Master's Program</p>
+    </footer>
+</body>
+</html>
